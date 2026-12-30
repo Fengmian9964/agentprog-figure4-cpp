@@ -2,6 +2,10 @@
 
 用三笔模拟外卖订单串起 [AgentProg 图 4](https://arxiv.org/html/2512.10371v2#S3.SS3) 的执行树裁剪、步骤 ID 历史检索和显式变量。两个程序都用已练习的金额：A 为 38 元，B 为 71 元，C 为 45 元。
 
+## 作者代码的离线回放
+
+[全局信念状态对照](agentprog-belief-replay/) 使用作者执行器和固定模型回复，验证状态在 `HOLD` 后进入同一步的下一轮提示词，也在 `CONTINUE` 后进入下一步的首轮提示词。目录包含复跑脚本和逐轮 JSON 日志。
+
 ## 文件
 
 - [agentprog_orders.cpp](agentprog_orders.cpp) 逐步打印当前执行路径、历史检索结果和金额列表的变化。

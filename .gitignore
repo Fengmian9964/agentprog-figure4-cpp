@@ -4,3 +4,6 @@
 /*.ilk
 /agentprog_orders
 /agentprog_history_experiment
+/artifacts/
+/vendor/
+__pycache__/

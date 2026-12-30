@@ -1,0 +1,144 @@
+{
+  "upstream_commit": "ef5e2998ac2defa86e0dc4c13e7e00d595e1e7cf",
+  "python": "3.13.15",
+  "method": "upstream workflow with deterministic local responses",
+  "result": "PASS",
+  "runs": [
+    {
+      "belief_state_enabled": true,
+      "turns": [
+        {
+          "turn": "generate_open",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Code generation",
+          "action_from_fixture": "fixture_screen = 'confirmation_dialog'",
+          "state_in_core_before_query": "No Belief State Now.",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": "No Belief State Now.",
+          "fixture_screen_in_prompt": "form"
+        },
+        {
+          "turn": "review_open",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Workflow Status Update",
+          "action_from_fixture": "hold",
+          "state_in_core_before_query": "Open the confirmation dialog.",
+          "plan_in_core_before_query": "Inspect the result of clicking Save.",
+          "state_in_prompt": "Open the confirmation dialog.",
+          "fixture_screen_in_prompt": "confirmation_dialog"
+        },
+        {
+          "turn": "generate_confirm",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Code generation",
+          "action_from_fixture": "fixture_screen = 'saved'",
+          "state_in_core_before_query": "Expense B is pending until its confirmation dialog is accepted.",
+          "plan_in_core_before_query": "Accept the open confirmation dialog before continuing.",
+          "state_in_prompt": "Expense B is pending until its confirmation dialog is accepted.",
+          "fixture_screen_in_prompt": "confirmation_dialog"
+        },
+        {
+          "turn": "review_confirm",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Workflow Status Update",
+          "action_from_fixture": "continue",
+          "state_in_core_before_query": "Expense B is pending until its confirmation dialog is accepted.",
+          "plan_in_core_before_query": "Accept the open confirmation dialog before continuing.",
+          "state_in_prompt": "Expense B is pending until its confirmation dialog is accepted.",
+          "fixture_screen_in_prompt": "saved"
+        },
+        {
+          "turn": "generate_verify",
+          "workflow_step": "Verify the receipt for expense B.",
+          "query_mode": "Code generation",
+          "action_from_fixture": "fixture_verified = fixture_screen == 'saved'",
+          "state_in_core_before_query": "Expense B is saved.",
+          "plan_in_core_before_query": "Move to the receipt verification step.",
+          "state_in_prompt": "Expense B is saved.",
+          "fixture_screen_in_prompt": "saved"
+        },
+        {
+          "turn": "review_verify",
+          "workflow_step": "Verify the receipt for expense B.",
+          "query_mode": "Workflow Status Update",
+          "action_from_fixture": "continue",
+          "state_in_core_before_query": "Expense B is saved.",
+          "plan_in_core_before_query": "Verify the saved status.",
+          "state_in_prompt": "Expense B is saved.",
+          "fixture_screen_in_prompt": "saved"
+        }
+      ],
+      "final_fixture_screen": "saved",
+      "fixture_verified": true,
+      "final_belief_state": "Expense B is saved and its receipt is verified."
+    },
+    {
+      "belief_state_enabled": false,
+      "turns": [
+        {
+          "turn": "generate_open",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Code generation",
+          "action_from_fixture": "fixture_screen = 'confirmation_dialog'",
+          "state_in_core_before_query": "No Belief State Now.",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": null,
+          "fixture_screen_in_prompt": "form"
+        },
+        {
+          "turn": "review_open",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Workflow Status Update",
+          "action_from_fixture": "hold",
+          "state_in_core_before_query": "",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": null,
+          "fixture_screen_in_prompt": "confirmation_dialog"
+        },
+        {
+          "turn": "generate_confirm",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Code generation",
+          "action_from_fixture": "fixture_screen = 'saved'",
+          "state_in_core_before_query": "",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": null,
+          "fixture_screen_in_prompt": "confirmation_dialog"
+        },
+        {
+          "turn": "review_confirm",
+          "workflow_step": "Save expense B.",
+          "query_mode": "Workflow Status Update",
+          "action_from_fixture": "continue",
+          "state_in_core_before_query": "",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": null,
+          "fixture_screen_in_prompt": "saved"
+        },
+        {
+          "turn": "generate_verify",
+          "workflow_step": "Verify the receipt for expense B.",
+          "query_mode": "Code generation",
+          "action_from_fixture": "fixture_verified = fixture_screen == 'saved'",
+          "state_in_core_before_query": "",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": null,
+          "fixture_screen_in_prompt": "saved"
+        },
+        {
+          "turn": "review_verify",
+          "workflow_step": "Verify the receipt for expense B.",
+          "query_mode": "Workflow Status Update",
+          "action_from_fixture": "continue",
+          "state_in_core_before_query": "",
+          "plan_in_core_before_query": "",
+          "state_in_prompt": null,
+          "fixture_screen_in_prompt": "saved"
+        }
+      ],
+      "final_fixture_screen": "saved",
+      "fixture_verified": true,
+      "final_belief_state": ""
+    }
+  ]
+}
